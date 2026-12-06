@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Winter Cypher — Cây Thông Giáng Sinh Bí Mật</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="aurora" class="is-locked">
+
+  <div class="bg-aurora" aria-hidden="true">
+    <div class="aurora-ribbon ribbon-1"></div>
+    <div class="aurora-ribbon ribbon-2"></div>
+    <div class="aurora-ribbon ribbon-3"></div>
+  </div>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+
+  <header class="top-hud">
+    <div class="hud-left">
+      <span class="hud-badge">
+        <span class="pulse-dot"></span>
+        <span id="hud-recipient-label">WINTER CYPHER // 25.12</span>
+      </span>
+    </div>
+
+    <div class="hud-right">
+      <div class="progress-pill" id="progress-pill" title="Số thông điệp đã mở">
+        <span class="progress-icon">✦</span>
+        <span id="progress-text">0 / 15 thông điệp</span>
+      </div>
+
+      <button class="hud-btn" id="theme-toggle" type="button" title="Đổi bầu không khí">
+        <span class="btn-glyph">◐</span>
+        <span class="btn-label" id="theme-label">Bắc Cực</span>
+      </button>
+
+      <button class="hud-btn" id="sound-toggle" type="button" title="Bật / Tắt âm thanh hộp nhạc">
+        <span class="btn-glyph" id="sound-glyph">♫</span>
+        <span class="btn-label" id="sound-label">Âm thanh: Tắt</span>
+      </button>
+
+      <button class="hud-btn hud-btn-ghost" id="studio-toggle" type="button" title="Tùy chỉnh mật mã & thông điệp để gửi tặng">
+        <span class="btn-glyph">✎</span>
+        <span class="btn-label">Tạo bản gửi</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="lock-screen" class="lock-screen" aria-label="Màn hình khóa mật mã Giáng Sinh">
+    <section class="cryptex-card">
+      <div class="card-frost-border" aria-hidden="true"></div>
+
+      <div class="lock-ascii-crest" aria-hidden="true">
+        <pre class="crest-art">      .  *  .
+   *  \ | /  *
+  --- ( ❄ ) ---
+   *  / | \  *
+      '  *  '</pre>
+      </div>
+
+      <div class="lock-heading">
+        <p class="eyebrow">Quà này to bự phải bt trân trọng</p>
+        <h1 class="lock-title">Giải Mã ĐÊ(đừng nhanh quá Huy làm lâu lắm đấy)</h1>
+        <p class="lock-subtitle" id="lock-greeting">
+          Một cây thông chứa đầy bí mật đang bị khóa hãy giải cứu cho nó. Hãy đoán mk 4 chữ số.
+        </p>
+      </div>
+
+      <div class="cryptex-dials" role="group" aria-label="Bốn vòng xoay mật mã">
+        <div class="dial-slot" data-index="0">
+          <button class="dial-arrow up" type="button" aria-label="Tăng chữ số 1">▲</button>
+          <div class="dial-window" tabindex="0" role="spinbutton" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" aria-label="Chữ số thứ nhất">
+            <div class="dial-drum"></div>
+            <div class="dial-glass"></div>
+          </div>
+          <button class="dial-arrow down" type="button" aria-label="Giảm chữ số 1">▼</button>
+          <span class="dial-status" aria-hidden="true">·</span>
+        </div>
+
+        <div class="dial-slot" data-index="1">
+          <button class="dial-arrow up" type="button" aria-label="Tăng chữ số 2">▲</button>
+          <div class="dial-window" tabindex="0" role="spinbutton" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" aria-label="Chữ số thứ hai">
+            <div class="dial-drum"></div>
+            <div class="dial-glass"></div>
+          </div>
+          <button class="dial-arrow down" type="button" aria-label="Giảm chữ số 2">▼</button>
+          <span class="dial-status" aria-hidden="true">·</span>
+        </div>
+
+        <div class="dial-separator" aria-hidden="true">✦</div>
+
+        <div class="dial-slot" data-index="2">
+          <button class="dial-arrow up" type="button" aria-label="Tăng chữ số 3">▲</button>
+          <div class="dial-window" tabindex="0" role="spinbutton" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" aria-label="Chữ số thứ ba">
+            <div class="dial-drum"></div>
+            <div class="dial-glass"></div>
+          </div>
+          <button class="dial-arrow down" type="button" aria-label="Giảm chữ số 3">▼</button>
+          <span class="dial-status" aria-hidden="true">·</span>
+        </div>
+
+        <div class="dial-slot" data-index="3">
+          <button class="dial-arrow up" type="button" aria-label="Tăng chữ số 4">▲</button>
+          <div class="dial-window" tabindex="0" role="spinbutton" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" aria-label="Chữ số thứ tư">
+            <div class="dial-drum"></div>
+            <div class="dial-glass"></div>
+          </div>
+          <button class="dial-arrow down" type="button" aria-label="Giảm chữ số 4">▼</button>
+          <span class="dial-status" aria-hidden="true">·</span>
+        </div>
+      </div>
+
+      <div class="resonance-panel" aria-live="polite">
+        <div class="resonance-header">
+          <span class="resonance-label">CẢM BIẾN NHIỆT ĐỘ TRÁI TIM</span>
+          <span class="resonance-score" id="warmth-percent">Chờ bạn giải...</span>
+        </div>
+        <div class="resonance-bar-track">
+          <div class="resonance-bar-fill" id="warmth-bar"></div>
+        </div>
+        <p class="resonance-feedback" id="resonance-feedback">
+          Nhập hoặc xoay 4 số rồi ấn <strong>Mở Khóa</strong>. Hệ thống sẽ báo độ ấm từng số bạn đoán!
+        </p>
+        <div class="guess-history" id="guess-history" aria-label="Lịch sử đoán"></div>
+      </div>
+
+      <div class="keypad-wrap">
+        <div class="constellation-keypad" role="group" aria-label="Bàn phím số">
+          <button type="button" class="key-btn" data-key="1">1</button>
+          <button type="button" class="key-btn" data-key="2">2</button>
+          <button type="button" class="key-btn" data-key="3">3</button>
+          <button type="button" class="key-btn" data-key="4">4</button>
+          <button type="button" class="key-btn" data-key="5">5</button>
+          <button type="button" class="key-btn" data-key="6">6</button>
+          <button type="button" class="key-btn" data-key="7">7</button>
+          <button type="button" class="key-btn" data-key="8">8</button>
+          <button type="button" class="key-btn" data-key="9">9</button>
+          <button type="button" class="key-btn key-fn" id="key-clear" title="Xóa nhập lại">⌫</button>
+          <button type="button" class="key-btn" data-key="0">0</button>
+          <button type="button" class="key-btn key-fn" id="key-hint" title="Xem gợi ý">?</button>
+        </div>
+
+        <button type="button" class="unlock-btn" id="unlock-btn">
+          <span class="unlock-btn-glow"></span>
+          <span class="unlock-btn-text">✦ MỞ KHÓA ✦</span>
+        </button>
+      </div>
+
+      <div class="hint-drawer" id="hint-drawer" hidden>
+        <div class="hint-box">
+          <span class="hint-tag">GỢI Ý GIẢI MÃ</span>
+          <p id="hint-text">“Ngày mùa đông lạnh(đối vs Huy).”</p>
+          <div class="legend-row">
+            <span><i class="dot dot-exact"></i> Đúng số &amp; vị trí</span>
+            <span><i class="dot dot-near"></i> Có số nhưng sai chỗ</span>
+            <span><i class="dot dot-cold"></i> Không có số này</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <section id="tree-stage" class="tree-stage" aria-label="Cây thông ASCII Giáng Sinh" hidden>
+    <div class="stage-intro">
+      <p class="stage-kicker" id="stage-kicker">KHÓA MỞ RỒI • CHÀO MỪNG ĐẾN VỚI TÂM HUYẾT CỦA HUY</p>
+      <h2 class="stage-title" id="stage-title">Cây Thông Ký Tự Sống</h2>
+      <p class="stage-hint">
+        Di chuột vào tán thông • Nhấp vào từng biểu tượng <code>(❄)</code> <code>[♥]</code> <code>{♫}</code> <code>[★]</code> hoặc hộp quà dưới gốc để mở thông điệp
+      </p>
+    </div>
+
+    <div class="tree-viewport" id="tree-viewport">
+      <div class="tree-lantern-glow" id="tree-lantern-glow" aria-hidden="true"></div>
+      <div class="ascii-tree-frame" id="ascii-tree-frame">
+        <div id="ascii-tree" class="ascii-tree" role="region" aria-label="Cây thông ASCII tương tác"></div>
+      </div>
+    </div>
+
+    <div class="tree-dock">
+      <div class="dock-actions">
+        <button type="button" class="dock-btn" id="open-next-unread">
+          <span>✦ Mở thông điệp tiếp theo</span>
+        </button>
+        <button type="button" class="dock-btn dock-btn-secondary" id="ignite-tree-btn">
+          <span>❄ Thắp sáng toàn bộ cây</span>
+        </button>
+        <button type="button" class="dock-btn dock-btn-secondary" id="relock-btn" title="Khóa lại để thử đoán lại">
+          <span>🔒 Khóa lại</span>
+        </button>
+      </div>
+
+      <form class="wish-form" id="wish-form">
+        <label class="sr-only" for="wish-input">Treo điều ước của bạn lên cây</label>
+        <input
+          id="wish-input"
+          type="text"
+          maxlength="140"
+          placeholder="Viết 1 điều ước Giáng Sinh để treo thành ngôi sao mới lên cây..."
+          autocomplete="off"
+        />
+        <button type="submit" class="wish-submit">Treo lên cây ★</button>
+      </form>
+    </div>
+  </section>
+
+  <div id="message-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="letter-card" id="letter-card">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Đóng thông điệp">✕</button>
+
+      <div class="letter-meta">
+        <span class="letter-badge" id="modal-badge">THÔNG ĐIỆP #01</span>
+        <span class="letter-glyph" id="modal-glyph">[★]</span>
+      </div>
+
+      <pre class="letter-ascii-art" id="modal-ascii-art" aria-hidden="true"></pre>
+
+      <h3 class="letter-title" id="modal-title">Tiêu đề thông điệp</h3>
+
+      <div class="letter-body-wrap">
+        <p class="letter-body" id="modal-body"></p>
+      </div>
+
+      <div class="letter-footer">
+        <span class="letter-signature" id="modal-signature">— Từ Người Gửi Bí Mật</span>
+        <div class="letter-nav">
+          <button type="button" class="nav-pill" id="modal-prev">← Trước</button>
+          <button type="button" class="nav-pill" id="modal-next">Tiếp →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="studio-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="studio-title">
+    <div class="studio-card">
+      <button type="button" class="modal-close" id="studio-close" aria-label="Đóng trình tùy chỉnh">✕</button>
+      <p class="eyebrow">CHẾ ĐỘ NGƯỜI TẶNG</p>
+      <h3 id="studio-title" class="studio-title">Tùy Chỉnh Mật Mã &amp; Lời Nhắn</h3>
+      <p class="studio-desc">
+        Đổi mật mã 4 số, gợi ý, tên người nhận và thông điệp của Ngôi Sao Đỉnh Thông, sau đó tạo đường dẫn riêng để tặng!
+      </p>
+
+      <form id="studio-form" class="studio-form">
+        <div class="form-grid">
+          <label class="field">
+            <span>Mật mã 4 số</span>
+            <input type="text" id="cfg-passcode" maxlength="4" pattern="\d{4}" inputmode="numeric" required />
+          </label>
+          <label class="field">
+            <span>Tên người nhận</span>
+            <input type="text" id="cfg-recipient" maxlength="40" placeholder="Ví dụ: Em, Minh Anh, Bạn thân..." />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Câu gợi ý mật mã</span>
+          <input type="text" id="cfg-hint" maxlength="160" />
+        </label>
+
+        <label class="field">
+          <span>Thông điệp đặc biệt ở Ngôi Sao Đỉnh Thông [★]</span>
+          <textarea id="cfg-star-msg" rows="3" maxlength="400"></textarea>
+        </label>
+
+        <label class="field">
+          <span>Chữ ký người gửi</span>
+          <input type="text" id="cfg-sender" maxlength="50" />
+        </label>
+
+        <div class="studio-actions">
+          <button type="submit" class="unlock-btn studio-save-btn">
+            <span class="unlock-btn-text">Áp dụng &amp; Sao chép Link Tặng</span>
+          </button>
+          <button type="button" class="dock-btn dock-btn-secondary" id="studio-reset">Khôi phục mặc định</button>
+        </div>
+        <p class="studio-status" id="studio-status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
